@@ -37,11 +37,11 @@ const profile = ({user}: Props) => {
                     <ArrowRightStartOnRectangleIcon className='w-4 mr-2' />
                     <span className='col-span-4'>Sign Out</span>
                 </Link>
-                <Link href={"/user/create-post"}>
+                <Link href={`/user/create-post`}>
                     <PencilSquareIcon className="w-4 mr-2" />
                     <span className=''>Create New Post</span>
                 </Link>
-                <Link href={"/user/posts"}>
+                <Link href={`/user/posts`}>
                     <ListBulletIcon className="w-4 mr-2" />
                     <span>Posts</span>
                 </Link>

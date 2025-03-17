@@ -33,9 +33,7 @@ export class PostService {
   async findByUser({userId, skip, take}: {userId: number; skip?: number; take?: number;}) {
     return await this.prisma.post.findMany({
       where: {
-        author:{
-          id: userId
-        }
+        authorId: userId,
       },
       select: {
         id: true,

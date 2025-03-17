@@ -115,7 +115,7 @@ export const UNLIKE_POST_MUTATION = gql`
 
 export const GET_USER_POSTS = gql`
 
-    query getUserPosts($skip: Int, $take: Int) {
+    query getUserPostsMutation($skip: Int, $take: Int) {
         getUserPosts(skip: $skip, take: $take) {
             id
             title
@@ -156,4 +156,26 @@ export const DELETE_POST_MUTATION = gql`
     mutation deletePostMutation($postId: Int!) {
         deletePost(postId: $postId) 
     }
+`;
+
+export const CREATE_SESSION_MUTATION = gql`
+  mutation CreateSession($accessToken: String!, $name: String!, $avatar: String) {
+    createSession(accessToken: $accessToken, name: $name, avatar: $avatar) {
+      id
+      userId
+      name
+      avatar
+    }
+  }
+`;
+
+export const GET_SESSION = gql`
+  query GetSession($userId: Int!) {
+    getSession(userId: $userId) {
+      id
+      userId
+      name
+      avatar
+    }
+  }
 `;

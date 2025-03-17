@@ -22,7 +22,7 @@ export async function createSession(payload: Session) {
     .setExpirationTime("7d")
     .sign(encodedKey);
     
-    const expiredAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    const expiredAt = new Date(Date.now() + (7 * 24 * 60 * 60 * 1000));
 
     (await cookies()).set("session", session, {
         httpOnly: true,
@@ -45,7 +45,7 @@ export async function getSession() {
 
     } catch (err) {
         console.error("Failed to verify the session",err);
-        redirect("/auth/signin");
+        return null;
     }
     
 }

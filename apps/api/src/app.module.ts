@@ -12,6 +12,7 @@ import { TagModule } from './tag/tag.module';
 import { LikeModule } from './like/like.module';
 import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
+import { SessionModule } from './session/session.module';
 import config from '../config/config';
 
 @Module({
@@ -30,7 +31,8 @@ import config from '../config/config';
     CommentModule,
     TagModule,
     LikeModule,
-    AuthModule
+    AuthModule,
+    SessionModule
   ],
   controllers: [AppController],
   providers: [AppService],

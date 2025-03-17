@@ -13,6 +13,17 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Session {
+  id          String   @id @default(uuid())  // Unique session ID
+  userId      Int   @unique               // Reference to user
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String   
+  avatar      String?  
+  accessToken String   // JWT Token
+  expiresAt   DateTime 
+  createdAt   DateTime @default(now())
+}
+
 model User {
   id          Int   @id @default(autoincrement())
   name        String
@@ -23,6 +34,7 @@ model User {
   posts       Post[]
   comments    Comment[]
   likes       Like[]
+  session     Session[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   
